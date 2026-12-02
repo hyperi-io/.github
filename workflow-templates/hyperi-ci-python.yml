@@ -67,12 +67,14 @@ jobs:
       optimize-tier: ${{ inputs.optimize-tier || '' }}
       test-tier: ${{ inputs.test-tier || 'core' }}
     secrets:
+      ALERT_BRIDGE_TOKEN: ${{ secrets.ALERT_BRIDGE_TOKEN }}
+      CI_TOOLS_APP_PRIVATE_KEY: ${{ secrets.CI_TOOLS_APP_PRIVATE_KEY }}
       CONTAINER_MGT_APP_PRIVATE_KEY: ${{ secrets.CONTAINER_MGT_APP_PRIVATE_KEY }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
-      HYPERCI_BLOCKED_WORDS: ${{ secrets.HYPERCI_BLOCKED_WORDS }}
       GITLEAKS_GH_ACTIONS_KEY: ${{ secrets.GITLEAKS_GH_ACTIONS_KEY }}
+      HYPERCI_BLOCKED_WORDS: ${{ secrets.HYPERCI_BLOCKED_WORDS }}
       PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
