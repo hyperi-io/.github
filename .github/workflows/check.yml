@@ -105,10 +105,23 @@ jobs:
           sys.exit(1 if problems else 0)
           PY
 
+      - name: Token to read hyperi-ci
+        # hyperi-ci is private, and this repo's own token can't read another repo.
+        # A fork PR gets no secrets, so it falls back to that token.
+        id: hyperi-ci-read
+        if: github.event.pull_request.head.repo.fork != true
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.CI_TOOLS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_TOOLS_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: hyperi-ci
+          permission-contents: read
+
       - name: Every hyperi-ci workflow a template calls exists at its ref
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.hyperi-ci-read.outputs.token || github.token }}
         run: |
           status=0
           for template in workflow-templates/*.yml; do
@@ -131,7 +144,7 @@ jobs:
       - name: Each starter passes exactly the secrets its pinned hyperi-ci workflow declares
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.hyperi-ci-read.outputs.token || github.token }}
         run: |
           uv run --no-project --python 3.14 --with-requirements .github/ci-requirements.txt python - <<'PY'
           import re

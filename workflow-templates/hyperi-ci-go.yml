@@ -57,7 +57,7 @@ permissions:
 
 jobs:
   ci:
-    uses: hyperi-io/hyperi-ci/.github/workflows/go-ci.yml@1a6e4bb17ffcff8aed099b85451ffb9681894c6a # v2.17.11
+    uses: hyperi-io/hyperi-ci/.github/workflows/go-ci.yml@2aa7e2cf6b152cfeccd623747fe8fdfe2f32e0e9 # v2.17.11
     with:
       tag: ${{ inputs.tag || '' }}
       from-head: ${{ inputs.from-head || '' }}
