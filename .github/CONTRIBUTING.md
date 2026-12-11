@@ -33,11 +33,11 @@ Test the failure cases, not only the happy path: bad input, empty input, the bou
 
 ## Using AI tools
 
-You can use AI tools here. Most of us do. But a person opens the issue or pull request, and that person answers for every line of it. An agent never files, comments or pushes on its own.
+You can use AI tools here. Most of us do. But a person opens the issue or pull request, and that person answers for every line of it. So leave AI attribution out: no co-author trailer and no tool named in the change. An agent never files, comments or pushes on its own.
 
 Agents get the cause wrong far more often than they get the code wrong. They see a symptom, find something nearby that looks guilty, and fix that. So whether you are a person or an agent, the rules below are the same.
 
-**Reproduce it first.** Run it on the latest release or `main`, and write down the version or commit you ran. If you can't reproduce it, say so.
+**Reproduce a bug first.** Run it on the latest release or `main`, and write down the version or commit you ran. If you can't reproduce it, say so.
 
 **Write the root cause out step by step.** From the input to the wrong output, one step a line, each pointing at a file and line or a command you ran. "Probably a race in X" is a guess, not a cause.
 
@@ -47,11 +47,8 @@ Agents get the cause wrong far more often than they get the code wrong. They see
 
 **Don't push straight away.** Open the pull request only once the cause is written out, the checks pass and the review is done. A draft pull request is fine for asking a question.
 
-**Say what the AI did.** Say in the pull request which tool you used, for what, and what you checked yourself. "Claude wrote the fix, I reproduced the bug and read every line" is enough.
-
 Pull requests that skip these get closed without review. Not personal. Reviewer time is the scarce part.
 
-## Sign-off and licence
+## Licence
 
-- Sign off every commit with `git commit --signoff`. It certifies the [Developer Certificate of Origin 1.1](https://developercertificate.org/), and you can only certify it if you have checked where AI-written code came from.
-- Your contribution is licensed under the terms in the repository's LICENSE file.
+Your contribution is licensed under the terms in the repository's LICENSE file.
