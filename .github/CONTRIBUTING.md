@@ -19,7 +19,7 @@ This guide covers every HyperI repository that has no CONTRIBUTING file of its o
 6. Don't add a dependency unless the issue asked for one.
 7. Run the repository's own checks before you push. Repositories with a `.hyperi-ci.yaml` use `hyperi-ci check`. Read the workflow files too, as some repos add their own steps.
 
-In repositories that use hyperi-ci, pull requests from forks skip CI and every check reads as passed. A maintainer runs the full checks before merging.
+In repositories that use hyperi-ci, a pull request from a fork runs the same checks on GitHub's free runners. A maintainer starts them for you until your first pull request is merged.
 
 ## Tests
 
