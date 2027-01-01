@@ -2,7 +2,7 @@
 # File:      labels/labels.yaml
 # Purpose:   The hyperi-io org issue label manifest, the single source of truth
 #
-# License:   BUSL-1.1 - HYPERI PTY LIMITED
+# License:   Apache-2.0 - HYPERI PTY LIMITED
 # Copyright: (c) 2026 HYPERI PTY LIMITED
 #
 # hyperi-ci reads this file at run time from the org's .github repo. Edit it
